@@ -1,0 +1,114 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stretch Loader</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+}
+
+/* rotating container */
+.main{
+    width:220px;
+    height:220px;
+    position:relative;
+    animation: rotate 6s linear infinite;
+}
+
+/* dots (base = 60px) */
+.dot{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    position:absolute;
+    animation: moveCycle 3s ease-in-out infinite;
+}
+
+/* positions */
+.dot1{ background:red; top:0; left:0; }
+.dot2{ background:blue; top:0; right:0; animation-name: move2; }
+.dot3{ background:green; bottom:0; left:0; animation-name: move3; }
+.dot4{ background:yellow; bottom:0; right:0; animation-name: move4; }
+
+/* rotation */
+@keyframes rotate{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+/* main animation (stretch version) */
+@keyframes moveCycle{
+
+    0%, 60%, 100%{
+        transform: translate(0,0);
+        width:60px;
+        height:60px;
+        border-radius:50%;
+    }
+
+    /* stretch */
+    70%{
+        width:40px;
+        height:120px;
+        border-radius:60px;
+    }
+
+    /* center */
+    80%{
+        transform: translate(60px,60px);
+    }
+
+    /* return */
+    90%{
+        transform: translate(0,0);
+    }
+}
+
+/* directions */
+@keyframes move2{
+    0%,60%,100%{ transform: translate(0,0); width:60px;height:60px;border-radius:50%;}
+    70%{ width:40px;height:120px;border-radius:60px;}
+    80%{ transform: translate(-60px,60px);}
+    90%{ transform: translate(0,0);}
+}
+@keyframes move3{
+    0%,60%,100%{ transform: translate(0,0); width:60px;height:60px;border-radius:50%;}
+    70%{ width:40px;height:120px;border-radius:60px;}
+    80%{ transform: translate(60px,-60px);}
+    90%{ transform: translate(0,0);}
+}
+@keyframes move4{
+    0%,60%,100%{ transform: translate(0,0); width:60px;height:60px;border-radius:50%;}
+    70%{ width:40px;height:120px;border-radius:60px;}
+    80%{ transform: translate(-60px,-60px);}
+    90%{ transform: translate(0,0);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="main">
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+    <div class="dot dot3"></div>
+    <div class="dot dot4"></div>
+</div>
+
+</body>
+</html>
+

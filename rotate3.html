@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hover Effect Card</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0d0d0d;
+}
+
+/* CARD */
+.card{
+    width:300px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#111;
+    position:relative;
+    transition:0.4s ease;
+    box-shadow:0 0 0 transparent;
+}
+
+/* IMAGE */
+.card img{
+    width:100%;
+    display:block;
+}
+
+/* CONTENT */
+.content{
+    padding:20px;
+    text-align:center;
+    color:#fff;
+}
+
+.content h2{
+    margin-bottom:10px;
+}
+
+.content p{
+    font-size:14px;
+    opacity:0.7;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(45deg, purple, violet);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-inline:auto;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.btn span{
+    color:#fff;
+    font-size:20px;
+    transition:0.4s;
+}
+
+/* 🔥 HOVER EFFECT */
+.card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 20px 40px rgba(138,43,226,0.4);
+}
+
+/* glow border */
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    padding:2px;
+    background:linear-gradient(45deg, purple, transparent, violet);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity:0;
+    transition:0.4s;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+/* button animation */
+.card:hover .btn{
+    transform:scale(1.2) rotate(360deg);
+}
+
+/* arrow move */
+.card:hover .btn span{
+    transform:translateX(5px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="">
+
+    <div class="content">
+        <h2>Explore The World</h2>
+        <p>Discover beautiful places around the world.</p>
+
+        <div class="btn">
+            <span>→</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
